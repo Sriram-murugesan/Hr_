@@ -1,0 +1,139 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-primary: #007BFF;
+  --color-dark: #1F2937;
+  --color-grey: #6B7280;
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 9999px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+/* ── Voice: outer halo ring ── */
+@keyframes voice-halo {
+  0% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+
+  70% {
+    transform: scale(1.75);
+    opacity: 0.1;
+  }
+
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.voice-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(0, 123, 255, 0.22);
+  animation: voice-halo 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  pointer-events: none;
+}
+
+.voice-ring:nth-child(2) {
+  animation-delay: 0.9s;
+}
+
+/* ── Voice: button gentle breathe ── */
+@keyframes btn-breathe {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.voice-btn-active {
+  animation: btn-breathe 2.4s ease-in-out infinite;
+}
+
+/* ── Voice: smooth equaliser bars ── */
+@keyframes smooth-bar {
+
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.smooth-bar {
+  border-radius: 9999px;
+  background: white;
+  transform-origin: center;
+  animation: smooth-bar 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.smooth-bar:nth-child(1) {
+  width: 2.5px;
+  height: 10px;
+  animation-delay: 0s;
+}
+
+.smooth-bar:nth-child(2) {
+  width: 2.5px;
+  height: 16px;
+  animation-delay: 0.18s;
+}
+
+.smooth-bar:nth-child(3) {
+  width: 2.5px;
+  height: 12px;
+  animation-delay: 0.09s;
+}
+
+.smooth-bar:nth-child(4) {
+  width: 2.5px;
+  height: 16px;
+  animation-delay: 0.27s;
+}
+
+.smooth-bar:nth-child(5) {
+  width: 2.5px;
+  height: 10px;
+  animation-delay: 0.13s;
+}
